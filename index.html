@@ -1350,6 +1350,53 @@
 
  
 
+<!-- CENTRO MEDICO JENNER -->
+
+<div class="tarjeta">
+
+    <img src="imagenes/convenios/jenner.png"
+         class="logo-convenio"
+         alt="Centro Médico Jenner">
+
+    <h3>🏥 Centro Médico Jenner</h3>
+
+    <p><strong>¡Cuidamos tu salud y la de tu familia!</strong></p>
+
+    <p style="color:#355E3B; font-size:22px; font-weight:bold;">
+        20% DE DESCUENTO
+    </p>
+
+    <p>En exámenes médicos.</p>
+
+    <p style="color:#355E3B; font-size:22px; font-weight:bold;">
+        10% DE DESCUENTO
+    </p>
+
+    <p>En consultas con especialistas.</p>
+
+    <p><strong>FONASA - ISAPRE</strong></p>
+
+    <p>
+        Beneficios presentando tu
+        <strong>credencial de socio activo CEPACOR.</strong>
+    </p>
+
+    <p>
+        📍 Av. Salvador Allende N.º 3432,
+        Edificio Nuevo Prado, piso 2, Iquique.
+    </p>
+
+    <p class="instagram">
+        📷 Instagram<br>
+        <a href="https://www.instagram.com/centrojenner/"
+           target="_blank" rel="noopener noreferrer">
+            @centrojenner
+        </a>
+    </p>
+
+</div>
+<!-- FIN CENTRO MEDICO JENNER -->
+
 <!-- MAURO MODEL'S -->
 
 <div class="tarjeta">
@@ -1849,5 +1896,124 @@ botonVolver.addEventListener('click', function() {
     });
 });
 </script>
+<!-- CEPACOR CONVENIOS DESPLEGABLES -->
+<style>
+#convenios.convenios-colapsables .tarjetas {
+    align-items: start !important;
+}
+#convenios .tarjeta.convenio-colapsable {
+    align-self: start;
+    height: auto !important;
+    min-height: 0 !important;
+}
+#convenios .convenio-desplegable {
+    width: 100%;
+}
+#convenios .convenio-desplegable > summary {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    min-height: 185px;
+    gap: 8px;
+    list-style: none;
+    cursor: pointer;
+    text-align: center;
+    border-radius: 8px;
+}
+#convenios .convenio-desplegable > summary::-webkit-details-marker {
+    display: none;
+}
+#convenios .convenio-desplegable > summary:focus-visible {
+    outline: 3px solid #355E3B;
+    outline-offset: 4px;
+}
+#convenios .convenio-desplegable > summary > .logo-convenio {
+    display: block;
+    width: 100%;
+    max-width: 180px;
+    height: 108px;
+    object-fit: contain;
+    margin: 0 auto;
+}
+#convenios .convenio-desplegable > summary > h3 {
+    margin: 3px 0 0;
+    overflow-wrap: anywhere;
+}
+#convenios .convenio-indicador {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    margin-top: auto;
+    padding: 7px 14px;
+    background: #edf4ed;
+    color: #355E3B;
+    border-radius: 24px;
+    font-size: 13px;
+    font-weight: 700;
+}
+#convenios .convenio-indicador::after {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: rotate(45deg);
+    margin-top: -3px;
+}
+#convenios .convenio-desplegable[open] > summary .convenio-indicador::after {
+    transform: rotate(225deg);
+    margin-top: 3px;
+}
+#convenios .convenio-informacion {
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px solid #dce6dc;
+    overflow-wrap: anywhere;
+}
+</style>
+<script>
+(function () {
+    function activarConvenios() {
+        const seccion = document.getElementById('convenios');
+        if (!seccion) return;
+        const tarjetas = seccion.querySelectorAll('.tarjetas > .tarjeta');
+        tarjetas.forEach(function (tarjeta) {
+            if (tarjeta.querySelector('details.convenio-desplegable')) return;
+            const logo = tarjeta.querySelector('img.logo-convenio');
+            const titulo = tarjeta.querySelector('h3');
+            if (!logo || !titulo) return;
+            const desplegable = document.createElement('details');
+            desplegable.className = 'convenio-desplegable';
+            const encabezado = document.createElement('summary');
+            const indicador = document.createElement('span');
+            indicador.className = 'convenio-indicador';
+            indicador.textContent = 'Ver beneficios';
+            const informacion = document.createElement('div');
+            informacion.className = 'convenio-informacion';
+
+            // Mueve los nodos existentes sin duplicar ni modificar su contenido.
+            encabezado.append(logo, titulo, indicador);
+            while (tarjeta.firstChild) {
+                informacion.appendChild(tarjeta.firstChild);
+            }
+            desplegable.append(encabezado, informacion);
+            desplegable.addEventListener('toggle', function () {
+                indicador.textContent = desplegable.open
+                    ? 'Ocultar beneficios' : 'Ver beneficios';
+            });
+            tarjeta.appendChild(desplegable);
+            tarjeta.classList.add('convenio-colapsable');
+        });
+        seccion.classList.add('convenios-colapsables');
+    }
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', activarConvenios);
+    } else {
+        activarConvenios();
+    }
+})();
+</script>
+<!-- FIN CEPACOR CONVENIOS DESPLEGABLES -->
 </body>
 </html>
